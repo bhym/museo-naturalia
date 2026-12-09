@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f5e9">
+<title>Beneath the Surface · Coastal Field Lab</title>
+<style>
+:root{color-scheme:light;--bg:#f8f5e9;--ink:#123b40;--muted:#426267;--teal:#08665d;--foam:#e3eee4;--line:#c8d3c3;--gold:#ffdd9b;--coral:#b44938;--ui:system-ui,-apple-system,sans-serif;--display:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui)}
+a{color:var(--teal);text-underline-offset:.18em}button{cursor:pointer;font:inherit;color:inherit}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d47934;outline-offset:3px}
+main{width:min(1200px,100%);margin:auto;padding:clamp(16px,4vw,47px)}.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:.875rem;padding-bottom:12px}
+.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.11em;font-weight:800;color:var(--teal)}.hero h1{font:700 clamp(42px,8vw,82px)/.93 var(--display);letter-spacing:-.05em;margin:19px 0 12px}.hero p{margin:0 0 22px;max-width:60ch;color:var(--muted);font-size:clamp(.99rem,2.1vw,1.15rem)}
+.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:19px;align-items:start}.left,.right{min-width:0}.stage{position:relative;isolation:isolate;aspect-ratio:1.48;border-radius:20px;overflow:hidden;background:#d7eae3;border:1px solid #aebfb4}.stage svg{width:100%;height:100%;display:block;position:absolute;inset:0}.site{left:var(--x);top:var(--y);transform:translate(-50%,-50%);position:absolute;height:clamp(34px,6vw,48px);width:clamp(34px,6vw,48px);padding:0;border-radius:50%;border:2px solid #396766;background:#fdf8e8;display:grid;place-items:center;line-height:1;box-shadow:0 2px 6px #123b403b;font-weight:800}.site:hover{filter:brightness(.94)}.site[data-state=seen]{background:#17625a;color:white;border-color:white}.site[data-state=missed]{background:#ffe5ad;border-color:#824d20}.site[data-selected=true]{outline:3px solid var(--ink);outline-offset:3px}.site:focus-visible{outline:3px solid #a63622;outline-offset:4px}.site .truth{display:none;position:absolute;left:100%;top:-10px;height:21px;width:21px;border-radius:50%;background:#fffaf0;color:var(--ink);border:1px solid #557376;font-size:.81rem;place-items:center}.stage[data-reveal=true] .site .truth{display:grid}
+.legend{display:flex;gap:10px 20px;flex-wrap:wrap;margin:11px 1px 5px;color:var(--muted);font-size:.9rem}.legend b{display:inline-grid;place-items:center;border:1px solid #527271;height:21px;width:21px;margin-right:5px;border-radius:50%;background:#fdf8e8;color:var(--ink);font-size:.8rem}.legend b.miss{background:#ffe5ad}.legend b.seen{background:#17625a;color:white}.legend b.present{background:#e3eee4}
+.caption{margin:0;font-size:.81rem;color:var(--muted)}.panel{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fffdf4}.panel+.panel{margin-top:11px}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.panel h2{margin:1px 0 7px;font:700 29px/1.12 var(--display)}.panel h3{margin:1px 0 6px;font-size:1.04rem}.panel p{margin:.35em 0;color:var(--muted)}.site-note{font-size:.92rem}.results{min-height:44px;margin:10px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.mark{font-size:.86rem;min-width:34px;padding:4px 7px;text-align:center;border-radius:7px;border:1px solid #969a7a;background:#ffe5ad;font-weight:800}.mark.yes{background:#d7e6d9;border-color:#5a9a7e}.metric{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin:10px 0 12px;padding:10px;background:var(--foam);border-radius:10px}.metric strong{font:700 1.65rem var(--display);white-space:nowrap}.metric span{font-size:.83rem;color:var(--muted);line-height:1.35}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.btn{line-height:1.2;background:#f5f2e4;border:1px solid #adc1b0;padding:10px 12px;min-height:42px;border-radius:8px;font-weight:700;font-size:.91rem}.btn:hover:not(:disabled){background:#e7ecdc}.primary,.primary:hover:not(:disabled){background:var(--teal);border-color:var(--teal);color:white}.primary:hover:not(:disabled){background:#084c47}
+.challenge{margin-top:21px;padding:13px 15px 15px;border-left:4px solid #d88c4d;background:#f4ead4}.challenge p{margin:3px 0;color:#3e595a}.challenge details{margin-top:8px}.challenge summary{cursor:pointer;font-weight:700;color:var(--ink)}.setting{margin-top:9px}.setting .slider{display:block;width:100%;accent-color:var(--teal);margin:7px 0 9px}.setting label{font-size:.9rem;font-weight:700}.setting output{font-size:.91rem;font-weight:800}.settingsHelp{min-height:2.8em;font-size:.81rem}.small{font-size:.84rem}.end{margin:20px 0 0;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.87rem}.end summary{font-weight:750;color:var(--ink);cursor:pointer}.end p{max-width:78ch;margin:.5em 0}.notice:not(:empty){border-radius:9px;padding:9px;background:#e8ebd3;margin:10px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stage{aspect-ratio:1.62}.challenge{margin-top:12px;margin-bottom:0}.site .truth{left:95%}}
+@media(max-width:420px){main{padding:13px}.stage{aspect-ratio:1.33}.legend{gap:4px 13px}.legend span{font-size:.78rem}.panel{padding:15px}.hero h1{font-size:42px}}
+@media(prefers-reduced-motion:no-preference){.btn,.site{transition:background .16s ease,color .16s ease}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><a href="./index.html">← Coastal Field Lab</a><span class="label">Detectability · Simulated data</span></header>
+<div class="hero"><h1>Beneath the Surface</h1><p>Free survey: pick a site, repeat the survey, and change p or ψ between campaigns. For the classroom example, <a href="./survey.html">start the guided dive</a>.</p></div>
+<div class="layout">
+<section class="left" aria-label="Simulated coastline and challenge">
+<div id="stage" class="stage" role="group" aria-label="Schematic map of eight coastal sites" data-reveal="false">
+<svg viewBox="0 0 760 510" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#dceddd"/><stop offset="1" stop-color="#90c2b9"/></linearGradient>
+<pattern id="land" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M2 3h2m5 7h1" fill="none" stroke="#a9ac8c" stroke-opacity=".45" stroke-width="1"/></pattern>
+</defs>
+<rect width="760" height="510" fill="url(#sea)"/>
+<path d="M0 356c104-83 181-17 281-108 86-88 168 1 270-75 58-43 110-43 209-15M0 396c109-75 188-21 304-104 79-60 128-7 244-58 66-33 137-46 212-26M0 438c117-61 199-25 310-99 94-65 148-23 258-76 60-29 135-39 192-18M0 487c107-50 183-16 319-103 91-58 151-21 265-82 61-28 122-30 176-20" stroke="#478f87" stroke-opacity=".46" stroke-width="1.5" fill="none"/>
+<path d="M0 191c53 18 98 14 140 1C197 172 217 169 263 191c55 30 55-52 120-57 50-7 68 42 110 21 41-21 82-66 136-53 34 8 81 36 131 15V0H0Z" fill="#dfdec1" stroke="#8c9c7d" stroke-width="2.5"/>
+<path d="M0 191c53 18 98 14 140 1C197 172 217 169 263 191c55 30 55-52 120-57 50-7 68 42 110 21 41-21 82-66 136-53 34 8 81 36 131 15V0H0Z" fill="url(#land)"/>
+<path d="M0 216c53 18 103 11 143-2 54-19 83-20 126 2 64 34 64-53 124-57 49-3 72 43 118 16 48-30 82-62 123-48 38 11 85 38 126 16" stroke="#fbf8dc" stroke-opacity=".72" stroke-width="2" fill="none"/>
+<g fill="#375d58" font-family="system-ui,sans-serif" letter-spacing="3.5" font-weight="700" font-size="12">
+<text x="30" y="46">SIMULATED COAST</text><text x="540" y="465">MEDITERRANEAN</text>
+</g>
+<g fill="none" stroke="#3b6460" stroke-width="1.5"><path d="M699 36v42m-10-19 10-19 10 19m-42 70h48"/><text x="693" y="26" fill="#375d58" stroke="none" font-family="system-ui" font-size="13">N</text></g>
+</svg>
+</div>
+<div class="legend" aria-label="Legend">
+<span><b>·</b> Not surveyed</span><span><b class="miss">0</b> Not detected</span><span><b class="seen">1</b> Detected</span><span hidden id="truthLegend"><b class="present">+</b> Present on the seabed; − absent</span>
+</div>
+<p class="caption">This is a fictional coastline. The symbols show survey outcomes, not where the species actually lives. The first campaign is a worked example.</p>
+<div class="challenge">
+<div class="label">Field challenge</div>
+<p>With <b>p = 40%</b>, visit the same site three times. If you get 0–0–0, say what you’ve learned before revealing the seabed.</p>
+<details><summary>Check your explanation</summary><p>You have three non-detections. They do not prove absence. If the species were present, you would still have a 21.6% chance of missing it on all three visits.</p></details>
+</div>
+</section>
+<section class="right" aria-label="Controls and results">
+<div class="panel">
+<div class="label">Survey log</div>
+<h2 id="siteName">Lantern Bay</h2>
+<p id="siteNote" class="site-note">Site A · No visits yet</p>
+<div id="results" class="results" aria-label="Visit outcomes"></div>
+<div class="metric"><strong id="chance">100%</strong><span>Chance of missing the species on all visits, <b>if it is present</b></span></div>
+<div class="actions">
+<button class="btn primary" id="visit">Make a visit</button>
+<button class="btn" id="reveal">Reveal the seabed</button>
+</div>
+<div id="resultNote" class="notice" role="status" aria-live="polite"></div>
+</div>
+<div class="panel">
+<div class="row"><h3>Survey settings</h3><button class="btn" id="reset">New campaign</button></div>
+<div class="setting"><div class="row"><label for="p">p · Detection probability per visit</label><output id="pValue" for="p">40%</output></div><input class="slider" type="range" min="5" max="95" step="5" id="p" value="40"><div class="row"><label for="psi">ψ · Occupancy probability</label><output id="psiValue" for="psi">60%</output></div><input class="slider" type="range" min="15" max="85" step="5" id="psi" value="60"></div>
+<p class="settingsHelp" id="settingsHelp">Set the conditions before the first visit. They stay fixed throughout the campaign.</p>
+</div>
+</section>
+</div>
+<footer class="end">
+<details><summary>What does the model assume?</summary>
+<p>Each site has probability ψ of being occupied. Occupancy stays fixed within a campaign. Visits are independent given occupancy: if the meadow is present, each visit detects it with probability p. The model assumes no false positives.</p>
+<p>For k visits, <b>P(0 detections | species present) = (1 − p)<sup>k</sup></b>. This is different from P(species present | 0 detections). You set p and ψ for the exercise; neither is estimated from <i>Posidonia</i> data.</p>
+<p>Reference: <a href="https://pubs.usgs.gov/publication/5224176" target="_blank" rel="noopener">MacKenzie et al. (2002), <i>Estimating site occupancy rates when detection probabilities are less than one</i></a>.</p>
+</details>
+</footer>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const sites=[
+ {id:'A',name:'Lantern Bay',x:10,y:49},{id:'B',name:'Gull Point',x:24,y:61},
+ {id:'C',name:'Lighthouse Cove',x:31,y:47},{id:'D',name:'East Shoal',x:42,y:70},
+ {id:'E',name:'Salt Rock',x:48,y:43},{id:'F',name:'Coral Bay',x:61,y:56},
+ {id:'G',name:'Jade Coast',x:75,y:41},{id:'H',name:'Wind Cove',x:88,y:54}
+];
+const percent=new Intl.NumberFormat('en-GB',{style:'percent',maximumFractionDigits:2});
+const fmtProb=p=>p>0&&p<.00005?'<0.01%':percent.format(p);
+const countMiss=(p,k)=>Math.pow(1-p,k);
+const decodeState=(v)=>v.includes(1)?'seen':v.length?'missed':'unvisited';
+const stateWords={seen:'detected',missed:'not detected',unvisited:'not surveyed'};
+function generator(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/4294967296}}
+let typeRng, truthRolls, visits,selected=0,revealed=false,notice='';
+const pInput=by('p'), psiInput=by('psi');
+function p(){return Number(pInput.value)/100}
+function psi(){return Number(psiInput.value)/100}
+function occupied(i){return truthRolls[i]<psi()}
+function makeCampaign(first=false){
+ let seed=first?2026:(Math.random()*4294967296)|0;
+ const rng=generator(seed);truthRolls=sites.map(()=>rng());typeRng=generator(seed^10125793);
+ visits=sites.map(()=>[]);revealed=false;selected=0;notice='';render();
+}
+function choose(i){selected=i;notice='';render()}
+const markers=sites.map((site,i)=>{
+ const b=document.createElement('button');b.type='button';b.className='site';b.style.setProperty('--x',site.x+'%');b.style.setProperty('--y',site.y+'%');
+ const label=document.createElement('span');label.className='marker';const truth=document.createElement('span');truth.className='truth';truth.setAttribute('aria-hidden','true');
+ b.append(label,truth);
+ b.addEventListener('click',()=>choose(i));
+ by('stage').append(b);return {b,label,truth};
+});
+function render(){
+ const looked=visits.some(a=>a.length), closed=looked||revealed, a=visits[selected], s=sites[selected], ds=decodeState(a);
+ by('stage').dataset.reveal=String(revealed);by('truthLegend').hidden=!revealed;
+ pInput.disabled=closed;psiInput.disabled=closed;
+ by('pValue').textContent=percent.format(p());by('psiValue').textContent=percent.format(psi());
+ by('settingsHelp').textContent=closed?'Settings are locked for this campaign. Choose “New campaign” to change them.':'Set the conditions before the first visit. They stay fixed throughout the campaign.';
+ markers.forEach(({b,label,truth},i)=>{
+  const st=decodeState(visits[i]);
+  b.dataset.state=st;b.dataset.selected=String(i===selected);b.setAttribute('aria-pressed',String(i===selected));
+  b.setAttribute('aria-label','Site '+sites[i].id+', '+sites[i].name+', '+stateWords[st]+(revealed?', species '+(occupied(i)?'present':'absent'):''));
+  label.textContent=st==='seen'?'1':st==='missed'?'0':sites[i].id;
+  truth.textContent=occupied(i)?'+':'−';
+ });
+ by('siteName').textContent=s.name;
+ const actual=revealed?' · Species '+(occupied(selected)?'present':'absent'):'';
+ by('siteNote').textContent='Site '+s.id+' · '+(a.length?(a.length===1?'1 visit':a.length+' visits')+' · '+stateWords[ds]:'No visits yet')+actual;
+ by('results').replaceChildren(...a.map((v,i)=>{const e=document.createElement('span');e.className='mark'+(v?' yes':'');e.textContent=v?'1':'0';e.setAttribute('aria-label','Visit '+(i+1)+': '+(v?'detected':'not detected'));e.title='Visit '+(i+1);return e}));
+ if(!a.length){const e=document.createElement('span');e.className='small';e.textContent='Visit outcomes will appear here.';by('results').append(e)}
+ by('chance').textContent=a.length?fmtProb(countMiss(p(),a.length)):'–';
+ by('visit').disabled=revealed||a.length>=12;by('reveal').disabled=revealed||!looked;
+ by('resultNote').textContent=notice || (revealed?(occupied(selected)?'The species was present at this site.':'The species was absent from this site.'):'');
+}
+function survey(){
+ const a=visits[selected];if(revealed||a.length>=12)return;
+ const q=typeRng();const v=+(occupied(selected)&&q<p());a.push(v);
+ notice=v?'Visit '+a.length+': you detected the meadow.':'Visit '+a.length+': you did not detect the meadow.';
+ if(a.length>=12)notice+=' You have used all the visits available for this site.';
+ render();
+}
+function reveal(){
+ if(revealed||!visits.some(a=>a.length))return;
+ revealed=true;
+ const hidden=truthRolls.filter((_,i)=>occupied(i)&&decodeState(visits[i])==='missed').length;
+ const unsampled=truthRolls.filter((_,i)=>occupied(i)&&!visits[i].length).length;
+ notice='Seabed revealed. Present but never detected at '+hidden+(hidden===1?' surveyed site':' surveyed sites')+'; present at '+unsampled+(unsampled===1?' unvisited site.':' unvisited sites.');
+ render();
+}
+by('visit').addEventListener('click',survey);by('reveal').addEventListener('click',reveal);
+by('reset').addEventListener('click',()=>{makeCampaign();notice='New campaign. You can change the settings before you start.';render()});
+pInput.addEventListener('input',render);psiInput.addEventListener('input',render);
+makeCampaign(true);
+</script>
+</body>
+</html>
